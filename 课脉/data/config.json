@@ -1,0 +1,8 @@
+{
+ "enabled": true,
+ "provider": "zhipu",
+ "base": "https://open.bigmodel.cn/api/paas/v4",
+ "model": "glm-4-flash",
+ "key": "",
+ "timeout": 25
+}

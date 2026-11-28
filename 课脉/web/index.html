@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课脉</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">脉</span>
+    <div>
+      <h1>课脉</h1>
+      <p>让老师说过的话，能找到第几分钟</p>
+    </div>
+  </div>
+  <nav>
+    <button class="tab on" data-v="ask"><i>◎</i>问</button>
+    <button class="tab" data-v="files"><i>▤</i>科目</button>
+    <button class="tab" data-v="concept"><i>◈</i>概念</button>
+    <button class="tab" data-v="set"><i>⚙</i>设置</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== 问 ===== -->
+  <section id="v-ask" class="view on">
+    <div class="askwrap">
+      <div class="askbar">
+        <input id="q" placeholder="直接问，不用说是哪一科。例如：弹性大于1意味着什么？" autocomplete="off">
+        <button id="go"><span>问</span></button>
+      </div>
+      <div class="aibadge" id="aibadge"></div>
+    </div>
+
+    <div id="chips" class="quickchips"></div>
+
+    <div id="subjline" class="subjline hide">
+      <span class="tag tag-subj" id="subjname"></span>
+      <span class="tag tag-conf" id="conf"></span>
+      <span class="tag tag-ai hide" id="aitype"></span>
+      <span class="dim">选错了就改 →</span>
+      <select id="subjsel"></select>
+    </div>
+
+    <div id="ans"></div>
+
+    <div class="card hist">
+      <h4><i class="dot"></i>最近问过 <span class="dim">（关掉软件也还在）</span></h4>
+      <div id="hist" class="dim">暂无</div>
+    </div>
+
+    <div class="motto" id="motto">
+      <p class="mt-text"></p>
+      <span class="mt-from"></span>
+      <button class="mt-next" title="换一句">↻</button>
+    </div>
+  </section>
+
+  <!-- ===== 科目 ===== -->
+  <section id="v-files" class="view">
+    <div class="row">
+      <select id="fsubj"></select>
+      <label class="btn">＋ 导入文件<input id="file" type="file" multiple hidden
+        accept=".pdf,.docx,.pptx,.xlsx,.xlsm,.csv,.tsv,.txt,.md,.html,.htm,.srt,.vtt,.json,.png,.jpg,.jpeg,.bmp,.tif,.tiff"></label>
+      <button id="newsubj" class="btn ghost">＋ 新建科目</button>
+    </div>
+    <div id="dropzone" class="dropzone">
+      <b>把文件拖到这里</b>，自动判断是哪一科<br>
+      <span class="dim">PDF · Word · PPT · Excel · CSV · TXT · Markdown · 网页 · 字幕稿 · 图片</span>
+      <div class="ocrline" style="margin-top:8px"></div>
+    </div>
+    <p class="dim path" id="fdir"></p>
+    <div id="uplog"></div>
+    <div id="flist"></div>
+    <div class="motto mini" id="motto2">
+      <p class="mt-text"></p><span class="mt-from"></span>
+      <button class="mt-next" title="换一句">↻</button>
+    </div>
+  </section>
+
+  <!-- ===== 概念 ===== -->
+  <section id="v-concept" class="view">
+    <div class="row"><select id="csubj"></select>
+      <span class="dim">点一个概念，看它在这一科出现过几次</span></div>
+    <div id="clist" class="chips"></div>
+    <div id="cdetail"></div>
+    <div class="motto mini" id="motto3">
+      <p class="mt-text"></p><span class="mt-from"></span>
+      <button class="mt-next" title="换一句">↻</button>
+    </div>
+  </section>
+
+  <!-- ===== 设置 ===== -->
+  <section id="v-set" class="view">
+    <div class="card">
+      <h4><i class="dot"></i>联网 AI 辅助<span class="tag tag-opt">可选</span></h4>
+      <p class="dim" style="margin-bottom:14px">
+        不填也能正常用（纯本地检索）。填了之后 AI 会帮你把口语问题拆成检索词，
+        并基于<b>你自己的材料</b>做一段解读——它<b>不会</b>补充材料之外的内容。
+      </p>
+
+      <div class="field">
+        <label>服务商</label>
+        <select id="aiprov"></select>
+        <a id="aiapply" class="dim" target="_blank" rel="noopener">去申请免费 Key ↗</a>
+      </div>
+      <div class="field"><label>接口地址</label><input id="aibase" placeholder="https://..."></div>
+      <div class="field"><label>模型名</label><input id="aimodel" placeholder="glm-4-flash"></div>
+      <div class="field"><label>API Key</label>
+        <input id="aikey" type="password" placeholder="粘贴你的 Key">
+        <span class="dim" id="aikeyhint"></span>
+      </div>
+
+      <div class="row" style="margin-top:14px">
+        <label class="switch"><input type="checkbox" id="aion"><span></span>启用 AI 辅助</label>
+        <button class="btn" id="aisave">保存</button>
+        <button class="btn ghost" id="aitest">测试连接</button>
+        <button class="btn ghost danger" id="aiclear">清除 Key</button>
+      </div>
+      <div id="airesult"></div>
+
+      <p class="dim" style="margin-top:16px;line-height:1.8">
+        · Key 只存在你电脑的 <code>data/config.json</code>，不上传任何地方<br>
+        · 免费模型有频率限制，连续快速提问可能提示「调用太频繁」，等几秒即可<br>
+        · 断网或 Key 失效时自动退回本地检索，<b>不影响使用</b>
+      </p>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="/lines.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
